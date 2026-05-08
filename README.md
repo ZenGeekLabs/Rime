@@ -11,6 +11,8 @@
 
 ## 当前结构
 
+![Rime 配置目录分类图](docs/assets/rime-config-structure.png)
+
 ```text
 .
 ├── default.yaml

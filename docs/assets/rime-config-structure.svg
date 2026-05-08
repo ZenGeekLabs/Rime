@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="2200" viewBox="0 0 2200 2200">
+  <defs>
+    <style>
+      .bg { fill: #f7fbf7; }
+      .title { font: 800 74px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173f39; }
+      .subtitle { font: 500 30px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #54706b; }
+      .pill-title { font: 800 28px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1d6a5e; }
+      .pill-text { font: 500 26px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #536d67; }
+      .card-title { font: 800 40px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173f39; }
+      .desc { font: 600 25px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5d7772; }
+      .mono { font: 600 29px "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill: #2c4b47; }
+      .mono-small { font: 600 25px "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill: #2c4b47; }
+      .note { font: 600 22px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #60746f; }
+      .footer-title { font: 800 27px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .footer-text { font: 600 23px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #d6eee8; }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1e4b43" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="2200" height="2200"/>
+  <circle cx="153" cy="150" r="90" fill="#d7f1e4"/>
+  <circle cx="2056" cy="155" r="120" fill="#dceeff"/>
+  <circle cx="137" cy="2086" r="94" fill="#fff0ce"/>
+  <circle cx="2033" cy="2068" r="125" fill="#e5f5e9"/>
+
+  <text class="title" x="120" y="122">Rime 配置目录分类图</text>
+  <text class="subtitle" x="120" y="178">基于 /Users/zhugeliang/Library/Rime 最终结构；目标：全拼雾凇拼音为主，跨平台统一备份。</text>
+
+  <rect x="120" y="235" width="1960" height="82" rx="22" fill="#e6f5ee" stroke="#a8ddcb" stroke-width="3"/>
+  <text class="pill-title" x="154" y="287">整理原则</text>
+  <text class="pill-text" x="292" y="287">根目录保留 Rime 运行需要的核心；平台配置放入 platforms/；可选方案放入 optional/；生成物和本机状态不进 Git。</text>
+
+  <g filter="url(#shadow)">
+    <rect x="120" y="365" width="970" height="690" rx="30" fill="#ffffff" stroke="#9cdcc4" stroke-width="3"/>
+    <path d="M120 395 Q120 365 150 365 H1060 Q1090 365 1090 395 V455 Q1090 485 1060 485 H150 Q120 485 120 455 Z" fill="#dff4ea"/>
+    <text class="card-title" x="155" y="430">01 根目录核心，Git 重点同步</text>
+    <text class="desc" x="155" y="530">雾凇拼音主方案、词典、Lua、OpenCC 与个人短语，所有平台都可复用。</text>
+    <text class="mono" x="155" y="590">default.yaml</text>
+    <text class="mono" x="155" y="635">rime_ice.schema.yaml  /  rime_ice.dict.yaml</text>
+    <text class="mono" x="155" y="680">melt_eng.schema.yaml  /  melt_eng.dict.yaml</text>
+    <text class="mono" x="155" y="725">radical_pinyin.schema.yaml  /  radical_pinyin.dict.yaml</text>
+    <text class="mono" x="155" y="770">custom_phrase.txt  /  symbols_v.yaml</text>
+    <text class="mono" x="155" y="840">cn_dicts/: 8105, base, ext, tencent, others, 41448</text>
+    <text class="mono" x="155" y="885">en_dicts/: en, en_ext, cn_en 与双拼映射 txt</text>
+    <text class="mono" x="155" y="930">lua/: translators, filters, processors</text>
+    <text class="mono" x="155" y="975">opencc/: emoji.json, emoji.txt, others.txt</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1130" y="365" width="950" height="360" rx="30" fill="#ffffff" stroke="#acd6f4" stroke-width="3"/>
+    <path d="M1130 395 Q1130 365 1160 365 H2050 Q2080 365 2080 395 V455 Q2080 485 2050 485 H1160 Q1130 485 1130 455 Z" fill="#e3f3ff"/>
+    <text class="card-title" x="1165" y="430">02 macOS / 鼠须管，本机生效</text>
+    <text class="desc" x="1165" y="530">当前这台 Mac 正在使用；根目录通过软链接指向平台目录。</text>
+    <text class="mono" x="1165" y="590">squirrel.yaml  -&gt;  platforms/macos/squirrel.yaml</text>
+    <text class="mono" x="1165" y="635">squirrel.custom.yaml  -&gt;  platforms/macos/</text>
+    <text class="mono" x="1215" y="675">squirrel.custom.yaml</text>
+    <text class="mono" x="1165" y="710">platforms/macos/squirrel-themes/  皮肤素材</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1130" y="765" width="950" height="430" rx="30" fill="#ffffff" stroke="#e8c269" stroke-width="3"/>
+    <path d="M1130 795 Q1130 765 1160 765 H2050 Q2080 765 2080 795 V855 Q2080 885 2050 885 H1160 Q1130 885 1130 855 Z" fill="#fff2ce"/>
+    <text class="card-title" x="1165" y="830">03 其他平台配置，按需启用</text>
+    <text class="desc" x="1165" y="930">不会直接影响当前 macOS；换平台部署时再复制或软链接到对应目录。</text>
+    <text class="mono" x="1165" y="990">platforms/windows/weasel.yaml  小狼毫</text>
+    <text class="mono" x="1165" y="1035">platforms/linux/README.md  Linux 占位说明</text>
+    <text class="mono" x="1165" y="1080">platforms/ios/iRime/  iOS 全键盘 / 九宫格</text>
+    <text class="mono" x="1165" y="1125">platforms/android/Hamster/  Android 仓输入法</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="120" y="1100" width="970" height="420" rx="30" fill="#ffffff" stroke="#b9d98b" stroke-width="3"/>
+    <path d="M120 1130 Q120 1100 150 1100 H1060 Q1090 1100 1090 1130 V1190 Q1090 1220 1060 1220 H150 Q120 1220 120 1190 Z" fill="#eef9dc"/>
+    <text class="card-title" x="155" y="1165">04 optional/ 可选能力，不平铺根目录</text>
+    <text class="desc" x="155" y="1265">当前主线不用，保留为备用；需要某功能时再移出或引用。</text>
+    <text class="mono" x="155" y="1325">optional/key_bindings.yaml  键位绑定补丁</text>
+    <text class="mono" x="155" y="1370">optional/punctuation.yaml  /  pinyin.yaml</text>
+    <text class="mono" x="155" y="1415">optional/symbols.yaml  /  symbols_caps_v.yaml</text>
+    <text class="mono" x="155" y="1460">optional/t9.schema.yaml  九宫格方案</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1130" y="1235" width="950" height="390" rx="30" fill="#ffffff" stroke="#c9b9f1" stroke-width="3"/>
+    <path d="M1130 1265 Q1130 1235 1160 1235 H2050 Q2080 1235 2080 1265 V1325 Q2080 1355 2050 1355 H1160 Q1130 1355 1130 1325 Z" fill="#eee8ff"/>
+    <text class="card-title" x="1165" y="1300">05 文档与维护材料</text>
+    <text class="desc" x="1165" y="1400">不影响输入法运行，但方便人和 AI 理解仓库。</text>
+    <text class="mono" x="1165" y="1460">README.md  /  AGENTS.md</text>
+    <text class="mono" x="1165" y="1505">docs/FILE_INDEX.md  文件索引</text>
+    <text class="mono" x="1165" y="1550">docs/Rime配置说明.md  详细说明</text>
+    <text class="mono" x="1165" y="1595">docs/assets/  图片与文档素材</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="120" y="1565" width="970" height="350" rx="30" fill="#ffffff" stroke="#ffa9a0" stroke-width="3"/>
+    <path d="M120 1595 Q120 1565 150 1565 H1060 Q1090 1565 1090 1595 V1655 Q1090 1685 1060 1685 H150 Q120 1685 120 1655 Z" fill="#ffe8e5"/>
+    <text class="card-title" x="155" y="1630">06 本机生成物 / 状态，不进 Git</text>
+    <text class="desc" x="155" y="1730">会随部署、机器与输入习惯变化；已由 .gitignore 排除。</text>
+    <text class="mono" x="155" y="1785">build/  编译产物，可重新部署生成</text>
+    <text class="mono" x="155" y="1830">rime_ice.userdb/  输入习惯数据库</text>
+    <text class="mono" x="155" y="1875">installation.yaml / user.yaml / .DS_Store</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1130" y="1665" width="950" height="215" rx="30" fill="#ffffff" stroke="#9bded7" stroke-width="3"/>
+    <path d="M1130 1695 Q1130 1665 1160 1665 H2050 Q2080 1665 2080 1695 V1755 Q2080 1785 2050 1785 H1160 Q1130 1785 1130 1755 Z" fill="#ddf7f3"/>
+    <text class="card-title" x="1165" y="1730">当前主线</text>
+    <text class="mono-small" x="1165" y="1830">全拼雾凇 rime_ice + macOS Squirrel</text>
+    <text class="mono-small" x="1165" y="1870">Git 跟踪配置源文件，不跟踪本机状态。</text>
+  </g>
+
+  <rect x="120" y="1998" width="1960" height="92" rx="18" fill="#123f38"/>
+  <text class="footer-title" x="155" y="2057">最终结构</text>
+  <text class="footer-text" x="295" y="2057">根目录可直接服务当前 Mac；platforms/ 保存跨平台差异；optional/ 收纳暂不用能力；docs/ 留给说明和图片。</text>
+</svg>
